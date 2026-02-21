@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Attrition Predictor</title>
+  <meta name="description"
+    content="Predict employee attrition risk using AI-powered analysis of work and personal factors." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ── Header ── -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="logo-bubble">🧑‍💼</div>
+      <h1>Employee Attrition Predictor</h1>
+      <p class="subtitle">AI-powered risk analysis · Random Forest · Real-time predictions</p>
+    </div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main>
+    <form id="predict-form" novalidate>
+
+      <!-- Section 1: Personal Info -->
+      <section class="card">
+        <h2><span class="section-icon">👤</span> Personal Information</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="Age">Age</label>
+            <input type="number" id="Age" name="Age" min="18" max="65" value="30" required />
+          </div>
+          <div class="field">
+            <label for="Gender">Gender</label>
+            <select id="Gender" name="Gender">
+              <option value="Female">Female</option>
+              <option value="Male" selected>Male</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="Education">Education Level</label>
+            <select id="Education" name="Education">
+              <option value="Below College">Below College</option>
+              <option value="High School">High School</option>
+              <option value="Bachelor's Degree" selected>Bachelor's Degree</option>
+              <option value="Master's Degree">Master's Degree</option>
+              <option value="Doctoral Degree">Doctoral Degree</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="Education Field">Education Field</label>
+            <select id="Education Field" name="Education Field">
+              <option value="Human Resources">Human Resources</option>
+              <option value="Life Sciences">Life Sciences</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Medical" selected>Medical</option>
+              <option value="Other">Other</option>
+              <option value="Technical Degree">Technical Degree</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Job Info -->
+      <section class="card">
+        <h2><span class="section-icon">💼</span> Job Information</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="Job Role">Job Role</label>
+            <select id="Job Role" name="Job Role">
+              <option value="Healthcare Representative">Healthcare Representative</option>
+              <option value="Human Resources">Human Resources</option>
+              <option value="Laboratory Technician">Laboratory Technician</option>
+              <option value="Manager" selected>Manager</option>
+              <option value="Manufacturing Director">Manufacturing Director</option>
+              <option value="Research Director">Research Director</option>
+              <option value="Research Scientist">Research Scientist</option>
+              <option value="Sales Executive">Sales Executive</option>
+              <option value="Sales Representative">Sales Representative</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="Department">Department</label>
+            <select id="Department" name="Department">
+              <option value="Human Resources">Human Resources</option>
+              <option value="R & D" selected>R &amp; D</option>
+              <option value="Sales">Sales</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="Work Location">Work Location</label>
+            <select id="Work Location" name="Work Location">
+              <option value="Bangalore">Bangalore</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Hyderabad" selected>Hyderabad</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Noida">Noida</option>
+              <option value="Pune">Pune</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="Monthly Income">Monthly Income (₹)</label>
+            <input type="number" id="Monthly Income" name="Monthly Income" min="10000" max="200000" value="45000"
+              required />
+          </div>
+          <div class="field">
+            <label for="Percent Salary Hike">Salary Hike (%)</label>
+            <input type="number" id="Percent Salary Hike" name="Percent Salary Hike" min="0" max="50" value="15"
+              required />
+          </div>
+          <div class="field">
+            <label for="number_project">Number of Projects</label>
+            <input type="number" id="number_project" name="number_project" min="1" max="10" value="4" required />
+          </div>
+          <div class="field">
+            <label for="average_montly_hours">Avg. Monthly Hours</label>
+            <input type="number" id="average_montly_hours" name="average_montly_hours" min="80" max="320" value="210"
+              required />
+          </div>
+          <div class="field">
+            <label for="last_evaluation">Last Evaluation Score (0–1)</label>
+            <input type="number" id="last_evaluation" name="last_evaluation" min="0" max="1" step="0.01" value="0.78"
+              required />
+          </div>
+        </div>
+
+        <div class="grid-2 mt-sm">
+          <div class="field toggle-field">
+            <label>Work Accident</label>
+            <div class="toggle-group" id="Work_accident-group">
+              <button type="button" class="toggle-btn active" data-val="0" data-target="Work_accident">No</button>
+              <button type="button" class="toggle-btn" data-val="1" data-target="Work_accident">Yes</button>
+            </div>
+            <input type="hidden" id="Work_accident" name="Work_accident" value="0" />
+          </div>
+          <div class="field toggle-field">
+            <label>Promoted in Last 5 Years</label>
+            <div class="toggle-group" id="promotion_last_5years-group">
+              <button type="button" class="toggle-btn active" data-val="0"
+                data-target="promotion_last_5years">No</button>
+              <button type="button" class="toggle-btn" data-val="1" data-target="promotion_last_5years">Yes</button>
+            </div>
+            <input type="hidden" id="promotion_last_5years" name="promotion_last_5years" value="0" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Satisfaction & Ratings -->
+      <section class="card">
+        <h2><span class="section-icon">⭐</span> Satisfaction &amp; Ratings</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="Avg. Satisfaction Score">Avg. Satisfaction Score (1–5)</label>
+            <div class="range-wrap">
+              <input type="range" id="Avg. Satisfaction Score" name="Avg. Satisfaction Score" min="1" max="5" step="0.1"
+                value="3.5" class="slider" />
+              <output class="range-val">3.5</output>
+            </div>
+          </div>
+          <div class="field">
+            <label for="Environment Satisfaction">Environment Satisfaction (1–4)</label>
+            <div class="range-wrap">
+              <input type="range" id="Environment Satisfaction" name="Environment Satisfaction" min="1" max="4" step="1"
+                value="3" class="slider" />
+              <output class="range-val">3</output>
+            </div>
+          </div>
+          <div class="field">
+            <label for="Job Involvement">Job Involvement (1–4)</label>
+            <div class="range-wrap">
+              <input type="range" id="Job Involvement" name="Job Involvement" min="1" max="4" step="1" value="3"
+                class="slider" />
+              <output class="range-val">3</output>
+            </div>
+          </div>
+          <div class="field">
+            <label for="Job Satisfaction">Job Satisfaction (1–4)</label>
+            <div class="range-wrap">
+              <input type="range" id="Job Satisfaction" name="Job Satisfaction" min="1" max="4" step="1" value="4"
+                class="slider" />
+              <output class="range-val">4</output>
+            </div>
+          </div>
+          <div class="field">
+            <label for="Performance Rating">Performance Rating (1–4)</label>
+            <div class="range-wrap">
+              <input type="range" id="Performance Rating" name="Performance Rating" min="1" max="4" step="1" value="3"
+                class="slider" />
+              <output class="range-val">3</output>
+            </div>
+          </div>
+          <div class="field">
+            <label for="Relationship Satisfaction">Relationship Satisfaction (1–4)</label>
+            <div class="range-wrap">
+              <input type="range" id="Relationship Satisfaction" name="Relationship Satisfaction" min="1" max="4"
+                step="1" value="3" class="slider" />
+              <output class="range-val">3</output>
+            </div>
+          </div>
+          <div class="field">
+            <label for="Work Life Balance">Work-Life Balance (1–4)</label>
+            <div class="range-wrap">
+              <input type="range" id="Work Life Balance" name="Work Life Balance" min="1" max="4" step="1" value="3"
+                class="slider" />
+              <output class="range-val">3</output>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit -->
+      <div class="submit-area">
+        <button type="submit" class="btn-predict" id="submit-btn">
+          <span class="btn-text">⚡ Predict Attrition</span>
+          <span class="btn-loading" hidden>Analysing…</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- ── Upload Dataset Section ── -->
+    <section class="card upload-card" id="upload-section">
+      <h2><span class="section-icon">📂</span> Bulk Predict — Upload Dataset</h2>
+      <p class="upload-hint">Upload a CSV with the same columns as the training data to get predictions for all rows at
+        once.</p>
+
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-icon">🗂️</div>
+        <p class="drop-text">Drag &amp; drop a CSV file here</p>
+        <p class="drop-sub">or</p>
+        <label class="btn-browse" for="csv-input">Browse File</label>
+        <input type="file" id="csv-input" accept=".csv" hidden />
+        <p class="file-name" id="file-name"></p>
+      </div>
+
+      <div class="upload-actions">
+        <button class="btn-upload" id="btn-upload" disabled>
+          <span class="btn-text">🚀 Run Bulk Prediction</span>
+          <span class="btn-loading" hidden>Processing…</span>
+        </button>
+      </div>
+
+      <!-- Summary stats -->
+      <div class="batch-summary hidden" id="batch-summary">
+        <div class="stat-card total">
+          <span class="stat-num" id="stat-total">0</span>
+          <span class="stat-label">Total Employees</span>
+        </div>
+        <div class="stat-card safe">
+          <span class="stat-num" id="stat-stay">0</span>
+          <span class="stat-label">Likely to Stay 🟢</span>
+        </div>
+        <div class="stat-card risk">
+          <span class="stat-num" id="stat-risk">0</span>
+          <span class="stat-label">At Risk 🔴</span>
+        </div>
+      </div>
+
+      <!-- Results table -->
+      <div class="table-wrap hidden" id="table-wrap">
+        <div class="table-header-row">
+          <span class="table-title">Prediction Results</span>
+          <button class="btn-download" id="btn-download">⬇ Download CSV</button>
+        </div>
+        <div class="table-scroll">
+          <table id="results-table">
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Single-row Result Panel ── -->
+
+    <section id="result-panel" class="result-panel hidden">
+      <div class="result-card" id="result-card">
+        <div class="result-icon" id="result-icon">🟢</div>
+        <h2 class="result-label" id="result-label">Likely to Stay</h2>
+        <p class="result-sub" id="result-sub">This employee is likely to stay with the organisation.</p>
+
+        <div class="prob-section">
+          <div class="prob-label-row">
+            <span>Attrition Probability</span>
+            <span id="prob-pct">0%</span>
+          </div>
+          <div class="prob-track">
+            <div class="prob-fill" id="prob-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Employee Attrition Predictor &nbsp;·&nbsp; Random Forest Model &nbsp;·&nbsp; Built with Flask</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
